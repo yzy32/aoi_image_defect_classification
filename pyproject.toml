@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aoi-generative-balancing"
+version = "0.1.0"
+description = "Controlled DCGAN data balancing experiments for AIdea AOI classification"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.24", "pandas>=2.0", "scikit-learn>=1.3",
+  "matplotlib>=3.7", "Pillow>=10.0"
+]
+
+[project.optional-dependencies]
+train = ["torch>=2.2", "torchvision>=0.17", "tensorboard>=2.14"]
+notebook = ["jupyterlab>=4", "ipykernel>=6", "nbformat>=5", "nbclient>=0.10"]
+
+[project.scripts]
+aoi-data = "aoi_balancing.utils.prepare.aidea_prepare:main"
+aoi-evaluate = "aoi_balancing.evaluation:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
